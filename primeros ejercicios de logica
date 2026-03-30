@@ -1,0 +1,6 @@
+def generar_matriz_espiral(n):    """    Crea una matriz de n x n llena con números del 1 al n*n en forma de espiral.    """    # Inicializamos la matriz con ceros    matriz = [[0] * n for _ in range(n)]        # Definimos los límites de la matriz    izquierda, derecha = 0, n - 1    arriba, abajo = 0, n - 1    num = 1
+    while izquierda <= derecha and arriba <= abajo:        # Llenar de izquierda a derecha (Fila superior)        for j in range(izquierda, derecha + 1):            matriz[arriba][j] = num            num += 1        arriba += 1
+        # Llenar de arriba hacia abajo (Columna derecha)        for i in range(arriba, abajo + 1):            matriz[i][derecha] = num            num += 1        derecha -= 1
+        # Llenar de derecha a izquierda (Fila inferior)        if arriba <= abajo:            for j in range(derecha, izquierda - 1, -1):                matriz[abajo][j] = num                num += 1            abajo -= 1
+        # Llenar de abajo hacia arriba (Columna izquierda)        if izquierda <= derecha:            for i in range(abajo, arriba - 1, -1):                matriz[i][izquierda] = num                num += 1            izquierda += 1                return matriz
+# Ejemplo de uso para probar el códigon = 4resultado = generar_matriz_espiral(n)for fila in resultado:    print(fila)
